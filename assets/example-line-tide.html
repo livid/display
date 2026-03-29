@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1280px; height: 720px; overflow: hidden; }
+body {
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, #020617 0%, #0f172a 50%, #020617 100%);
+  color: #e2e8f0;
+  padding: 48px 56px;
+  display: flex;
+  flex-direction: column;
+}
+
+.header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 28px; }
+.header h1 { font-size: 30px; font-weight: 700; color: #fff; }
+.header .subtitle { font-size: 13px; color: #64748b; margin-top: 4px; }
+.header .badge {
+  background: rgba(14, 165, 233, 0.15);
+  border: 1px solid rgba(14, 165, 233, 0.3);
+  color: #38bdf8;
+  font-size: 12px; font-weight: 600; padding: 6px 14px;
+  border-radius: 20px;
+}
+
+/* === LINE CHART via SVG === */
+.chart-container { flex: 1; position: relative; margin-bottom: 24px; }
+.chart-container svg { width: 100%; height: 100%; }
+.grid-line { stroke: rgba(255,255,255,0.05); stroke-width: 1; }
+.axis-label { fill: #64748b; font-size: 11px; }
+.data-line { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.line-primary { stroke: #6366f1; }
+.line-secondary { stroke: #06b6d4; }
+.area-primary { fill: url(#gradPrimary); }
+.area-secondary { fill: url(#gradSecondary); }
+.dot { r: 4; stroke-width: 2; stroke: #0f172a; }
+.dot-primary { fill: #6366f1; }
+.dot-secondary { fill: #06b6d4; }
+
+/* === LEGEND === */
+.legend { display: flex; gap: 24px; margin-bottom: 20px; }
+.legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #94a3b8; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+.footer { display: flex; justify-content: space-between; margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.06); }
+.footer span { font-size: 11px; color: #475569; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>Tide Levels — Half Moon Bay</h1>
+    <div class="subtitle">March 29, 2026 · Pillar Point Harbor (NOAA Station 9414131)</div>
+  </div>
+  <div class="badge">NOAA LIVE</div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#6366f1"></div>Predicted</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#06b6d4"></div>Observed</div>
+</div>
+
+<div class="chart-container">
+<svg viewBox="0 0 1168 380" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="gradPrimary" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gradSecondary" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Horizontal grid lines -->
+  <line class="grid-line" x1="40" y1="40" x2="1140" y2="40"/>
+  <line class="grid-line" x1="40" y1="110" x2="1140" y2="110"/>
+  <line class="grid-line" x1="40" y1="180" x2="1140" y2="180"/>
+  <line class="grid-line" x1="40" y1="250" x2="1140" y2="250"/>
+  <line class="grid-line" x1="40" y1="320" x2="1140" y2="320"/>
+
+  <!-- Y-axis labels (feet) -->
+  <text class="axis-label" x="8" y="44">6 ft</text>
+  <text class="axis-label" x="8" y="114">4 ft</text>
+  <text class="axis-label" x="8" y="184">2 ft</text>
+  <text class="axis-label" x="8" y="254">0 ft</text>
+  <text class="axis-label" x="4" y="324">-2 ft</text>
+
+  <!-- X-axis labels (hours) -->
+  <text class="axis-label" x="40" y="360">12AM</text>
+  <text class="axis-label" x="178" y="360">3AM</text>
+  <text class="axis-label" x="316" y="360">6AM</text>
+  <text class="axis-label" x="454" y="360">9AM</text>
+  <text class="axis-label" x="590" y="360">12PM</text>
+  <text class="axis-label" x="728" y="360">3PM</text>
+  <text class="axis-label" x="866" y="360">6PM</text>
+  <text class="axis-label" x="1004" y="360">9PM</text>
+
+  <!-- Predicted tide (area + line) -->
+  <path class="area-primary" d="M40,145 C120,88 200,55 316,50 C420,46 480,155 590,215 C700,275 780,310 866,295 C940,282 1020,185 1140,110 L1140,340 L40,340 Z"/>
+  <path class="data-line line-primary" d="M40,145 C120,88 200,55 316,50 C420,46 480,155 590,215 C700,275 780,310 866,295 C940,282 1020,185 1140,110"/>
+
+  <!-- Observed tide (area + line) -->
+  <path class="area-secondary" d="M40,150 C120,95 200,62 316,55 C420,52 480,162 590,222 C700,280 780,305 866,290 L866,340 L40,340 Z"/>
+  <path class="data-line line-secondary" d="M40,150 C120,95 200,62 316,55 C420,52 480,162 590,222 C700,280 780,305 866,290"/>
+
+  <!-- Key points -->
+  <circle class="dot dot-primary" cx="316" cy="50" r="5"/>
+  <text fill="#a5b4fc" font-size="12" x="306" y="38">5.4ft</text>
+  <circle class="dot dot-primary" cx="780" cy="310" r="5"/>
+  <text fill="#a5b4fc" font-size="12" x="770" y="334">-0.8ft</text>
+</svg>
+</div>
+
+<div class="footer">
+  <span>Source: NOAA Tides & Currents API</span>
+  <span>Generated March 29, 2026 01:24 AM PDT</span>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1280px;height:720px;overflow:hidden}
+body{
+  font-family:'Share Tech Mono','Courier New',monospace;
+  background:#000a14;color:#00e5ff;
+  padding:32px 44px 24px;display:flex;flex-direction:column;position:relative;
+}
+body::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,0.15) 0px,rgba(0,0,0,0.15) 1px,transparent 1px,transparent 3px);pointer-events:none;z-index:100}
+body::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,0.5) 100%);pointer-events:none;z-index:99}
+
+.header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;border-bottom:1px solid rgba(0,229,255,0.2);padding-bottom:12px}
+.header h1{font-size:30px;font-weight:400;letter-spacing:3px;text-shadow:0 0 8px rgba(0,229,255,0.6),0 0 20px rgba(0,229,255,0.2)}
+.header .sub{font-size:15px;opacity:0.5;margin-top:4px;letter-spacing:1px}
+.header .meta{text-align:right;font-size:15px;line-height:1.8;opacity:0.7}
+
+/* Full-width arc visualization */
+.arc-wrap{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:stretch}
+
+.arc-svg{width:100%}
+
+/* Bottom stats */
+.stats{display:flex;gap:16px;margin-top:20px;width:100%;align-items:stretch}
+.stat-card{
+  flex:1;border:1px solid rgba(0,229,255,0.12);border-radius:4px;
+  background:rgba(0,229,255,0.02);padding:18px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.stat-card .label{font-size:16px;opacity:0.4;letter-spacing:2px;margin-bottom:5px}
+.stat-card .value{font-size:38px;line-height:1;margin-top:2px}
+.stat-card .sub{font-size:16px;opacity:0.35;margin-top:3px}
+
+.footer{display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid rgba(0,229,255,0.1);margin-top:16px}
+.footer span{font-size:14px;opacity:0.25;letter-spacing:1px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>☀ IRVINE, CA — SUN TIMES</h1>
+    <div class="sub">SUNDAY MARCH 29, 2026 · 33.68°N 117.83°W · PDT</div>
+  </div>
+  <div class="meta">
+    <div style="color:#ff5252;font-size:16px;letter-spacing:2px;animation:blink 1.5s infinite;text-shadow:0 0 8px rgba(255,82,82,0.6)">● LIVE</div>
+    <div>SUNRISE-SUNSET.ORG</div>
+  </div>
+</div>
+<style>@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}</style>
+
+<div class="arc-wrap">
+<svg class="arc-svg" viewBox="0 0 1100 340" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <!-- Sky gradient for arc fill -->
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7986cb" stop-opacity="0.15"/>
+      <stop offset="15%" stop-color="#ffb74d" stop-opacity="0.2"/>
+      <stop offset="30%" stop-color="#fff176" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#fff176" stop-opacity="0.3"/>
+      <stop offset="70%" stop-color="#fff176" stop-opacity="0.25"/>
+      <stop offset="85%" stop-color="#ff8a65" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#7986cb" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="arcStroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7986cb"/>
+      <stop offset="15%" stop-color="#ffb74d"/>
+      <stop offset="30%" stop-color="#fff176"/>
+      <stop offset="50%" stop-color="#fff176"/>
+      <stop offset="70%" stop-color="#fff176"/>
+      <stop offset="85%" stop-color="#ff8a65"/>
+      <stop offset="100%" stop-color="#7986cb"/>
+    </linearGradient>
+    <clipPath id="arcClip">
+      <path d="M50,280 Q550,-60 1050,280 L1050,280 L50,280 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Horizon line -->
+  <line x1="30" y1="280" x2="1070" y2="280" stroke="rgba(0,229,255,0.15)" stroke-width="1"/>
+  <text x="34" y="276" fill="#00e5ff" opacity="0.2" font-size="11">HORIZON</text>
+
+  <!-- Twilight zones (as subtle bands under the arc) -->
+  <!-- Astronomical twilight band -->
+  <path d="M50,280 Q550,-60 1050,280" fill="none" stroke="rgba(121,134,203,0.08)" stroke-width="60" clip-path="url(#arcClip)"/>
+
+  <!-- Sun arc fill -->
+  <path d="M50,280 Q550,-60 1050,280 L1050,280 L50,280 Z" fill="url(#skyGrad)"/>
+
+  <!-- Sun arc line -->
+  <path d="M50,280 Q550,-60 1050,280" fill="none" stroke="url(#arcStroke)" stroke-width="3" style="filter:drop-shadow(0 0 6px rgba(255,241,118,0.4))"/>
+
+  <!-- Time markers on arc -->
+  <!-- 5:18 AM Astro begin = ~0% of arc -->
+  <circle cx="50" cy="280" r="4" fill="#7986cb" stroke="#000a14" stroke-width="2"/>
+  <text x="58" y="300" text-anchor="middle" fill="#7986cb" font-size="14" opacity="0.6">5:18A</text>
+  <text x="58" y="316" text-anchor="middle" fill="#7986cb" font-size="12" opacity="0.3">ASTRO</text>
+
+  <!-- 6:17 AM Civil begin ≈ 12% -->
+  <circle cx="182" cy="210" r="4" fill="#ffb74d" stroke="#000a14" stroke-width="2"/>
+  <text x="182" y="240" text-anchor="middle" fill="#ffb74d" font-size="14" style="filter:drop-shadow(0 0 4px rgba(255,183,77,0.4))">6:17A</text>
+  <text x="182" y="256" text-anchor="middle" fill="#ffb74d" font-size="12" opacity="0.5">CIVIL</text>
+
+  <!-- 6:40 AM Sunrise ≈ 16% -->
+  <circle cx="228" cy="190" r="7" fill="#ffb74d" stroke="#fff176" stroke-width="2" style="filter:drop-shadow(0 0 10px rgba(255,183,77,0.6))"/>
+  <text x="290" y="172" fill="#ffb74d" font-size="22" font-weight="bold" style="filter:drop-shadow(0 0 8px rgba(255,183,77,0.5))">🌅 6:40 AM</text>
+  <text x="290" y="192" fill="#ffb74d" font-size="15" opacity="0.5">SUNRISE</text>
+
+  <!-- 12:55 PM Solar noon = 50% -->
+  <circle cx="550" cy="15" r="10" fill="#fff176" stroke="#ffa726" stroke-width="2" style="filter:drop-shadow(0 0 14px rgba(255,241,118,0.6))"/>
+  <text x="550" y="50" text-anchor="middle" fill="#fff176" font-size="22" font-weight="bold" style="filter:drop-shadow(0 0 8px rgba(255,241,118,0.5))">☀ 12:55 PM</text>
+  <text x="550" y="70" text-anchor="middle" fill="#fff176" font-size="15" opacity="0.5">SOLAR NOON</text>
+
+  <!-- 7:10 PM Sunset ≈ 84% -->
+  <circle cx="872" cy="190" r="7" fill="#7986cb" stroke="#5c6bc0" stroke-width="2" style="filter:drop-shadow(0 0 10px rgba(121,134,203,0.5))"/>
+  <text x="810" y="172" text-anchor="end" fill="#7986cb" font-size="22" font-weight="bold" style="filter:drop-shadow(0 0 8px rgba(121,134,203,0.5))">7:10 PM 🌇</text>
+  <text x="810" y="192" text-anchor="end" fill="#7986cb" font-size="15" opacity="0.5">SUNSET</text>
+
+  <!-- 7:34 PM Civil end ≈ 88% -->
+  <circle cx="918" cy="210" r="4" fill="#ff8a65" stroke="#000a14" stroke-width="2"/>
+  <text x="918" y="240" text-anchor="middle" fill="#ff8a65" font-size="14" opacity="0.6">7:34P</text>
+  <text x="918" y="256" text-anchor="middle" fill="#ff8a65" font-size="12" opacity="0.3">CIVIL</text>
+
+  <!-- 8:33 PM Astro end = 100% -->
+  <circle cx="1050" cy="280" r="4" fill="#7986cb" stroke="#000a14" stroke-width="2"/>
+  <text x="1042" y="300" text-anchor="middle" fill="#7986cb" font-size="14" opacity="0.6">8:33P</text>
+  <text x="1042" y="316" text-anchor="middle" fill="#7986cb" font-size="12" opacity="0.3">ASTRO</text>
+
+  <!-- NOW indicator: 5:19 AM — just past astro begin -->
+  <line x1="62" y1="268" x2="62" y2="248" stroke="#00e5ff" stroke-width="2" style="filter:drop-shadow(0 0 6px rgba(0,229,255,0.6))"/>
+  <rect x="42" y="232" width="42" height="18" rx="3" fill="rgba(0,229,255,0.15)" stroke="rgba(0,229,255,0.4)" stroke-width="1"/>
+  <text x="63" y="245" text-anchor="middle" fill="#00e5ff" font-size="12" font-weight="bold">NOW</text>
+
+  <!-- Night labels -->
+  
+</svg>
+</div>
+
+<div class="stats">
+  <div class="stat-card">
+    <div class="label">SUNRISE</div>
+    <div class="value" style="color:#ffb74d;text-shadow:0 0 8px rgba(255,183,77,0.6)">6:40 AM</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">SUNSET</div>
+    <div class="value" style="color:#7986cb;text-shadow:0 0 8px rgba(121,134,203,0.6)">7:10 PM</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">DAYLIGHT</div>
+    <div class="value" style="color:#fff176;text-shadow:0 0 8px rgba(255,241,118,0.6)">12H 30M</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">GOLDEN HOUR</div>
+    <div class="value" style="color:#ffa726;text-shadow:0 0 8px rgba(255,167,38,0.6)">6:40 PM</div>
+  </div>
+</div>
+
+<div class="footer">
+  <span>SOURCE: SUNRISE-SUNSET.ORG API · IRVINE, CA</span>
+  <span>GENERATED 2026-03-29 05:19 PDT</span>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1280px; height: 720px; overflow: hidden; }
+body {
+  font-family: 'Share Tech Mono', 'Courier New', monospace;
+  background: #000a14;
+  color: #00e5ff;
+  padding: 36px 44px 28px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* CRT scanline overlay */
+body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15) 0px,
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Subtle vignette */
+body::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.5) 100%);
+  pointer-events: none;
+  z-index: 99;
+}
+
+/* Glow effect utility */
+.glow { text-shadow: 0 0 8px rgba(0, 229, 255, 0.6), 0 0 20px rgba(0, 229, 255, 0.2); }
+.glow-amber { color: #ffa726; text-shadow: 0 0 8px rgba(255, 167, 38, 0.6), 0 0 20px rgba(255, 167, 38, 0.2); }
+.glow-red { color: #ff5252; text-shadow: 0 0 8px rgba(255, 82, 82, 0.6); }
+.glow-green { color: #69f0ae; text-shadow: 0 0 8px rgba(105, 240, 174, 0.6); }
+
+/* Header */
+.header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; border-bottom: 1px solid rgba(0, 229, 255, 0.2); padding-bottom: 16px; }
+.header h1 { font-size: 32px; font-weight: 400; letter-spacing: 4px; text-transform: uppercase; }
+.header .meta { text-align: right; font-size: 16px; line-height: 1.8; opacity: 0.7; }
+.header .live { color: #ff5252; font-size: 18px; letter-spacing: 2px; animation: blink 1.5s infinite; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+/* Summary bar */
+.summary { display: flex; gap: 24px; margin-bottom: 24px; padding: 16px 0; border-bottom: 1px solid rgba(0, 229, 255, 0.15); }
+.sum-item { flex: 1; text-align: center; }
+.sum-item .label { font-size: 14px; opacity: 0.5; margin-bottom: 6px; letter-spacing: 2px; }
+.sum-item .value { font-size: 34px; }
+.sum-item .sub { font-size: 14px; opacity: 0.5; margin-top: 4px; }
+
+/* Day columns */
+.days { display: flex; gap: 10px; flex: 1; }
+.day-col {
+  flex: 1;
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  border-radius: 4px;
+  padding: 16px 8px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  background: rgba(0, 229, 255, 0.02);
+}
+.day-col.today {
+  border-color: rgba(0, 229, 255, 0.5);
+  background: rgba(0, 229, 255, 0.06);
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.1), inset 0 0 15px rgba(0, 229, 255, 0.03);
+}
+.day-col .day-name { font-size: 20px; letter-spacing: 3px; margin-bottom: 4px; }
+.day-col .day-date { font-size: 14px; opacity: 0.4; margin-bottom: 14px; }
+.day-col .icon { font-size: 36px; margin-bottom: 12px; filter: brightness(1.2); }
+
+/* Temp display */
+.temps { text-align: center; margin-bottom: 12px; }
+.temps .hi { font-size: 36px; }
+.temps .lo { font-size: 22px; opacity: 0.5; }
+.temps .sep { font-size: 18px; opacity: 0.3; margin: 2px 0; }
+
+/* Bar gauge */
+.bar-gauge { width: 80%; height: 6px; background: rgba(0, 229, 255, 0.1); border-radius: 3px; margin-bottom: 14px; position: relative; overflow: hidden; }
+.bar-gauge .fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, #00e5ff, #69f0ae); box-shadow: 0 0 6px rgba(0, 229, 255, 0.5); }
+
+/* Detail rows */
+.details { width: 100%; margin-top: auto; }
+.detail { display: flex; justify-content: space-between; padding: 3px 4px; font-size: 14px; }
+.detail .dl { opacity: 0.4; }
+.detail .dv { letter-spacing: 1px; }
+
+.footer { display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px solid rgba(0, 229, 255, 0.15); margin-top: 14px; }
+.footer span { font-size: 14px; opacity: 0.35; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1 class="glow">☀ IRVINE CA — 7 DAY FORECAST</h1>
+  <div class="meta">
+    <div class="live glow-red">● LIVE FEED</div>
+    <div>OPEN-METEO WEATHER SYS</div>
+    <div>33.69°N  117.84°W</div>
+  </div>
+</div>
+
+<div class="summary">
+  <div class="sum-item">
+    <div class="label">WEEK HIGH</div>
+    <div class="value glow-amber">88°F</div>
+    <div class="sub">SUN MAR 29</div>
+  </div>
+  <div class="sum-item">
+    <div class="label">WEEK LOW</div>
+    <div class="value glow">54°F</div>
+    <div class="sub">SUN MAR 29</div>
+  </div>
+  <div class="sum-item">
+    <div class="label">MAX PRECIP</div>
+    <div class="value glow">13%</div>
+    <div class="sub">WED APR 01</div>
+  </div>
+  <div class="sum-item">
+    <div class="label">AVG UV IDX</div>
+    <div class="value glow-red">7.0</div>
+    <div class="sub">HIGH — PROTECT</div>
+  </div>
+</div>
+
+<div class="days">
+  <!-- SUN (today) -->
+  <div class="day-col today">
+    <div class="day-name glow">SUN</div>
+    <div class="day-date">MAR 29</div>
+    <div class="icon">🌫</div>
+    <div class="temps">
+      <div class="hi glow-amber">88°</div>
+      <div class="sep">───</div>
+      <div class="lo">54°</div>
+    </div>
+    <div class="bar-gauge"><div class="fill" style="width:84%"></div></div>
+    <div class="details">
+      <div class="detail"><span class="dl">RAIN</span><span class="dv glow-green">1%</span></div>
+      <div class="detail"><span class="dl">UV</span><span class="dv glow-red">7.3</span></div>
+      <div class="detail"><span class="dl">WIND</span><span class="dv">10MPH</span></div>
+    </div>
+  </div>
+
+  <!-- MON -->
+  <div class="day-col">
+    <div class="day-name glow">MON</div>
+    <div class="day-date">MAR 30</div>
+    <div class="icon">☁️</div>
+    <div class="temps">
+      <div class="hi glow-amber">73°</div>
+      <div class="sep">───</div>
+      <div class="lo">56°</div>
+    </div>
+    <div class="bar-gauge"><div class="fill" style="width:51%"></div></div>
+    <div class="details">
+      <div class="detail"><span class="dl">RAIN</span><span class="dv glow-green">0%</span></div>
+      <div class="detail"><span class="dl">UV</span><span class="dv">5.8</span></div>
+      <div class="detail"><span class="dl">WIND</span><span class="dv">10MPH</span></div>
+    </div>
+  </div>
+
+  <!-- TUE -->
+  <div class="day-col">
+    <div class="day-name glow">TUE</div>
+    <div class="day-date">MAR 31</div>
+    <div class="icon">☁️</div>
+    <div class="temps">
+      <div class="hi glow-amber">74°</div>
+      <div class="sep">───</div>
+      <div class="lo">63°</div>
+    </div>
+    <div class="bar-gauge"><div class="fill" style="width:54%"></div></div>
+    <div class="details">
+      <div class="detail"><span class="dl">RAIN</span><span class="dv glow-green">4%</span></div>
+      <div class="detail"><span class="dl">UV</span><span class="dv glow-amber">6.8</span></div>
+      <div class="detail"><span class="dl">WIND</span><span class="dv">11MPH</span></div>
+    </div>
+  </div>
+
+  <!-- WED -->
+  <div class="day-col">
+    <div class="day-name glow">WED</div>
+    <div class="day-date">APR 01</div>
+    <div class="icon">☁️</div>
+    <div class="temps">
+      <div class="hi glow-amber">72°</div>
+      <div class="sep">───</div>
+      <div class="lo">61°</div>
+    </div>
+    <div class="bar-gauge"><div class="fill" style="width:49%"></div></div>
+    <div class="details">
+      <div class="detail"><span class="dl">RAIN</span><span class="dv glow">13%</span></div>
+      <div class="detail"><span class="dl">UV</span><span class="dv glow-red">7.3</span></div>
+      <div class="detail"><span class="dl">WIND</span><span class="dv">12MPH</span></div>
+    </div>
+  </div>
+
+  <!-- THU -->
+  <div class="day-col">
+    <div class="day-name glow">THU</div>
+    <div class="day-date">APR 02</div>
+    <div class="icon">☁️</div>
+    <div class="temps">
+      <div class="hi glow-amber">70°</div>
+      <div class="sep">───</div>
+      <div class="lo">61°</div>
+    </div>
+    <div class="bar-gauge"><div class="fill" style="width:45%"></div></div>
+    <div class="details">
+      <div class="detail"><span class="dl">RAIN</span><span class="dv glow-green">6%</span></div>
+      <div class="detail"><span class="dl">UV</span><span class="dv glow-red">7.2</span></div>
+      <div class="detail"><span class="dl">WIND</span><span class="dv">13MPH</span></div>
+    </div>
+  </div>
+
+  <!-- FRI -->
+  <div class="day-col">
+    <div class="day-name glow">FRI</div>
+    <div class="day-date">APR 03</div>
+    <div class="icon">☁️</div>
+    <div class="temps">
+      <div class="hi glow-amber">70°</div>
+      <div class="sep">───</div>
+      <div class="lo">60°</div>
+    </div>
+    <div class="bar-gauge"><div class="fill" style="width:45%"></div></div>
+    <div class="details">
+      <div class="detail"><span class="dl">RAIN</span><span class="dv glow-green">1%</span></div>
+      <div class="detail"><span class="dl">UV</span><span class="dv glow-red">7.1</span></div>
+      <div class="detail"><span class="dl">WIND</span><span class="dv">13MPH</span></div>
+    </div>
+  </div>
+
+  <!-- SAT -->
+  <div class="day-col">
+    <div class="day-name glow">SAT</div>
+    <div class="day-date">APR 04</div>
+    <div class="icon">☁️</div>
+    <div class="temps">
+      <div class="hi glow-amber">80°</div>
+      <div class="sep">───</div>
+      <div class="lo">59°</div>
+    </div>
+    <div class="bar-gauge"><div class="fill" style="width:66%"></div></div>
+    <div class="details">
+      <div class="detail"><span class="dl">RAIN</span><span class="dv glow-green">0%</span></div>
+      <div class="detail"><span class="dl">UV</span><span class="dv glow-red">7.3</span></div>
+      <div class="detail"><span class="dl">WIND</span><span class="dv">12MPH</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <span>SOURCE: OPEN-METEO WEATHER API</span>
+  <span>GENERATED 2026-03-29 01:47 PDT</span>
+</div>
+
+</body>
+</html>

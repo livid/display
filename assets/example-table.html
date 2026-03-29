@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1280px; height: 720px; overflow: hidden; }
+body {
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(160deg, #0c0a1d 0%, #1e1b4b 40%, #0f172a 100%);
+  color: #e2e8f0;
+  padding: 44px 52px;
+  display: flex;
+  flex-direction: column;
+}
+
+.header { margin-bottom: 28px; }
+.header h1 { font-size: 28px; font-weight: 700; color: #fff; }
+.header .subtitle { font-size: 13px; color: #64748b; margin-top: 4px; }
+
+/* === TABLE === */
+.table-wrap { flex: 1; overflow: hidden; border-radius: 16px; border: 1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.02); }
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  text-align: left;
+  padding: 14px 20px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #64748b;
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  font-weight: 600;
+}
+tbody td {
+  padding: 13px 20px;
+  font-size: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: #cbd5e1;
+}
+tbody tr:hover { background: rgba(99,102,241,0.05); }
+.mono { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13px; }
+.pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.pill-green { background: rgba(34,197,94,0.15); color: #4ade80; }
+.pill-amber { background: rgba(251,191,36,0.15); color: #fbbf24; }
+.pill-red { background: rgba(248,113,113,0.15); color: #f87171; }
+.pill-blue { background: rgba(56,189,248,0.15); color: #38bdf8; }
+.num-up { color: #34d399; }
+.num-down { color: #f87171; }
+
+.footer { display: flex; justify-content: space-between; margin-top: 16px; }
+.footer span { font-size: 11px; color: #475569; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>S&P 500 — Top Movers Today</h1>
+  <div class="subtitle">March 29, 2026 · Market Close · NYSE + NASDAQ</div>
+</div>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Ticker</th>
+      <th>Company</th>
+      <th>Price</th>
+      <th>Change</th>
+      <th>% Change</th>
+      <th>Volume</th>
+      <th>Signal</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="mono">NVDA</td>
+      <td>NVIDIA Corp</td>
+      <td class="mono">$892.40</td>
+      <td class="mono num-up">+$24.80</td>
+      <td class="mono num-up">+2.86%</td>
+      <td class="mono">48.2M</td>
+      <td><span class="pill pill-green">Strong Buy</span></td>
+    </tr>
+    <tr>
+      <td class="mono">TSLA</td>
+      <td>Tesla Inc</td>
+      <td class="mono">$248.15</td>
+      <td class="mono num-up">+$11.30</td>
+      <td class="mono num-up">+4.77%</td>
+      <td class="mono">92.1M</td>
+      <td><span class="pill pill-green">Buy</span></td>
+    </tr>
+    <tr>
+      <td class="mono">AAPL</td>
+      <td>Apple Inc</td>
+      <td class="mono">$198.50</td>
+      <td class="mono num-down">-$3.20</td>
+      <td class="mono num-down">-1.59%</td>
+      <td class="mono">55.7M</td>
+      <td><span class="pill pill-amber">Hold</span></td>
+    </tr>
+    <tr>
+      <td class="mono">META</td>
+      <td>Meta Platforms</td>
+      <td class="mono">$542.80</td>
+      <td class="mono num-up">+$8.60</td>
+      <td class="mono num-up">+1.61%</td>
+      <td class="mono">22.4M</td>
+      <td><span class="pill pill-blue">Outperform</span></td>
+    </tr>
+    <tr>
+      <td class="mono">MSFT</td>
+      <td>Microsoft Corp</td>
+      <td class="mono">$428.90</td>
+      <td class="mono num-down">-$5.40</td>
+      <td class="mono num-down">-1.24%</td>
+      <td class="mono">31.8M</td>
+      <td><span class="pill pill-amber">Hold</span></td>
+    </tr>
+    <tr>
+      <td class="mono">AMZN</td>
+      <td>Amazon.com</td>
+      <td class="mono">$192.30</td>
+      <td class="mono num-up">+$6.10</td>
+      <td class="mono num-up">+3.28%</td>
+      <td class="mono">61.5M</td>
+      <td><span class="pill pill-green">Buy</span></td>
+    </tr>
+    <tr>
+      <td class="mono">GOOG</td>
+      <td>Alphabet Inc</td>
+      <td class="mono">$168.45</td>
+      <td class="mono num-down">-$1.80</td>
+      <td class="mono num-down">-1.06%</td>
+      <td class="mono">28.3M</td>
+      <td><span class="pill pill-red">Underperform</span></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="footer">
+  <span>Source: Market data APIs</span>
+  <span>Generated March 29, 2026</span>
+</div>
+
+</body>
+</html>
